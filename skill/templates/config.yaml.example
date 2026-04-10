@@ -1,0 +1,14 @@
+# fal.ai API configuration
+# Place this file at ~/.config/falai/config.yaml
+# Get your API key at https://fal.ai/dashboard/keys
+
+api_key: "your-fal-ai-api-key-here"
+
+# Optional: default directory for downloaded files (empty = current working directory)
+# default_output_dir: ""
+
+# Optional: HTTP timeout in seconds for long-running operations (default: 300)
+# timeout: 300
+
+# Optional: enable debug output (default: false)
+# debug: false

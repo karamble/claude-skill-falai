@@ -1,0 +1,27 @@
+# Go workspace (local dev only)
+go.work
+go.work.sum
+
+# Compiled binary
+skill/bin/
+/falai-cli
+
+# Config files with secrets
+config.yaml
+*.key
+
+# Output directories
+/output/
+/generated/
+
+# Editor and OS cruft
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Test artifacts
+/tmp-test-home/
+/test-output/
