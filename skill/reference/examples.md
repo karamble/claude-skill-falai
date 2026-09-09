@@ -31,6 +31,16 @@ Copy-paste JSON payloads for common tasks.
 {"action": "generate-image", "model": "flux/schnell", "prompt": "abstract geometric art", "download": true, "output_dir": "./generated"}
 ```
 
+### Nano Banana 2 (Google) with aspect ratio + resolution
+```json
+{"action": "generate-image", "model": "nano-banana-2", "prompt": "a cinematic character reference sheet on a mid-gray seamless studio backdrop", "options": {"aspect_ratio": "16:9", "resolution": "2K"}, "download": true, "output_dir": "./generated"}
+```
+
+### Nano Banana 2 edit (compose with reference images)
+```json
+{"action": "generate-image", "model": "nano-banana-2/edit", "prompt": "place the character from the first image into the outfit from the second image on a mid-gray seamless backdrop", "image_urls": ["https://example.com/character.png", "https://example.com/outfit.png"], "options": {"aspect_ratio": "3:4"}}
+```
+
 ### Multiple images
 ```json
 {"action": "generate-image", "model": "flux/schnell", "prompt": "cute robot illustration", "options": {"num_images": 4}}

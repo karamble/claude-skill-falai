@@ -116,11 +116,13 @@ When the user asks to generate content without specifying a model, use `AskUserQ
 **High-quality images:**
 - `flux-pro/v1.1-ultra` — highest quality, supports aspect ratios
 - `flux-2-pro` — professional next-gen quality
+- `nano-banana-2` — Google Nano Banana 2, strong prompt adherence, text rendering, and multi-subject consistency; uses `aspect_ratio` + `resolution` (0.5K-4K), NOT `image_size`
 - `hidream-i1-full` — HiDream 17B, detailed images, supports negative prompts
 
 **Image editing:**
 - `flux-2-pro/edit` — edit images with text instructions (requires image_urls)
 - `flux-2/edit` — affordable image editing (requires image_urls)
+- `nano-banana-2/edit` — Google Nano Banana 2 edit; compose/edit with up to 14 reference images (requires image_urls); uses `aspect_ratio` + `resolution`
 
 **Style transfer:**
 - `ghiblify` — Studio Ghibli anime style (requires image_url)

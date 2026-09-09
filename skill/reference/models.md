@@ -12,6 +12,7 @@ All available models grouped by type. Use `{"action":"list-models"}` to get the 
 | `flux-pro/v1.1-ultra` | Highest quality, supports aspect ratios |
 | `flux-2` | Next-gen Flux, fast and affordable |
 | `flux-2-pro` | Next-gen Flux professional |
+| `nano-banana-2` | Google Nano Banana 2, strong prompt adherence + text rendering (uses `aspect_ratio` + `resolution`) |
 | `fast-sdxl` | Very fast SDXL generation |
 | `stable-diffusion-v35-large` | Stable Diffusion 3.5 Large |
 | `hidream-i1-full` | HiDream 17B, detailed, supports negative prompts |
@@ -27,6 +28,7 @@ All available models grouped by type. Use `{"action":"list-models"}` to get the 
 | `star-vector` | SVG vectorization | `image_url` |
 | `flux-2-pro/edit` | AI-powered image editing | `image_urls`, `prompt` |
 | `flux-2/edit` | Affordable image editing | `image_urls`, `prompt` |
+| `nano-banana-2/edit` | Google Nano Banana 2 edit, up to 14 reference images | `image_urls`, `prompt` |
 
 ## Image to Video
 

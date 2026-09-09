@@ -107,7 +107,10 @@ Generate images from text prompts or transform existing images.
 | `output_format` | flux-2, hidream | `"jpeg"`, `"png"` |
 | `negative_prompt` | hidream | text describing what to avoid |
 | `guidance_scale` | hidream, flux-2 | float, controls prompt adherence |
-| `aspect_ratio` | flux-pro/v1.1-ultra | `"21:9"`, `"16:9"`, `"4:3"`, `"1:1"`, `"3:4"`, `"9:16"`, `"9:21"` |
+| `aspect_ratio` | flux-pro/v1.1-ultra, nano-banana-2, nano-banana-2/edit | `"auto"`, `"21:9"`, `"16:9"`, `"3:2"`, `"4:3"`, `"5:4"`, `"1:1"`, `"4:5"`, `"3:4"`, `"2:3"`, `"9:16"` (nano-banana-2 also `"4:1"`/`"1:4"`/`"8:1"`/`"1:8"`; flux ultra also `"9:21"`) |
+| `resolution` | nano-banana-2, nano-banana-2/edit | `"0.5K"`, `"1K"`, `"2K"`, `"4K"` (output size, default `"1K"`) |
+
+> **nano-banana-2 note:** Nano Banana 2 (Google) uses `aspect_ratio` + `resolution`, NOT `image_size`. `output_format` also accepts `"webp"`. The `/edit` variant takes `image_urls` (up to 14 reference images) to compose/edit. Output is SynthID-watermarked. Pricing ~$0.08/image at 1K (scales with resolution).
 
 ---
 
@@ -156,6 +159,8 @@ Generate videos from text prompts or images.
 ```
 
 Note: video responses vary by model. The URL may be in `result.video.url`, `result.url`, or `result.video_url`.
+
+> **Seedance 2.0 dialogue & voice consistency.** Seedance generates synced audio with `generate_audio: true` (default). For spoken dialogue, put the line in **double quotes** in the prompt — the model lip-syncs it (phoneme-level, English). Keep dialogue clips **≤10s** (15s degrades audio sync). For a CONSISTENT voice across multiple clips, use `seedance-2.0-reference` (reference-to-video) and pass a voice sample as `audio_urls` (and the character/scene as `image_urls`) — both go inside `options`, e.g. `"options": {"image_urls": ["start.jpg"], "audio_urls": ["voice.mp3"], "duration": "9", "aspect_ratio": "16:9"}` — plus a prompt line like "use the reference audio for the speaker voice only (timbre/accent/delivery); she speaks only the new line; do not reuse its words." Reusing one approved clip's extracted audio (`ffmpeg -i clip1.mp4 -vn voice.mp3`) as the voice reference locks the whole set. `seedance-2.0-reference` accepts up to 9 `image_urls`, 3 `video_urls`, 3 `audio_urls` (passed via `options`, which the CLI merges into the request). Text-only voice descriptions DRIFT across clips; the audio reference is the actual lock. (Validated 2026-06-26.)
 
 ---
 
